@@ -7,5 +7,11 @@
 
 <a href="logIn">Log In</a>
 
+<p>
+    <a href="${pageContext.request.contextPath}/tasks">
+        View Tasks
+    </a>
+</p>
+
 </body>
 </html>

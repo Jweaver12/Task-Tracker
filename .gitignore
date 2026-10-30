@@ -52,3 +52,4 @@ fabric.properties
 src/main/resources/hibernate.cfg.xml
 src/test/resources/database.properties
 src/main/resources/cognito.properties
+/src/main/.ebextensions/https-instance.config
