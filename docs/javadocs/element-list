@@ -1,0 +1,6 @@
+edu.matc.auth
+edu.matc.controller
+edu.matc.entity
+edu.matc.persistence
+edu.matc.rest
+edu.matc.util

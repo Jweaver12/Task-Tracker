@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","url":"allpackages-index.html"},{"l":"edu.matc.auth"},{"l":"edu.matc.controller"},{"l":"edu.matc.entity"},{"l":"edu.matc.persistence"},{"l":"edu.matc.rest"},{"l":"edu.matc.util"}]

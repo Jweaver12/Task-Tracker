@@ -1,7 +1,8 @@
 # Enterprise Java Time Log
 
-This log documents time spent on weekly Enterprise Java coursework,
-exercises, the individual project, reviews, and related course work.
+This log documents time spent on weekly Enterprise Java coursework, exercises, the individual project, team project work, reviews, troubleshooting, and related course work.
+
+Time totals are approximate and include development, testing, troubleshooting, documentation, and review time.
 
 ## Week 1
 
@@ -29,9 +30,9 @@ exercises, the individual project, reviews, and related course work.
 
 - Completed the User Display exercise.
 - Created and configured the sample MySQL database.
-- Troubleshot the database connection and SQL table-name issue.
+- Troubleshot the database connection and SQL table name issue.
 - Added user information including date of birth and calculated age.
-- Added last-name search functionality.
+- Added last name search functionality.
 - Used JSP Expression Language and JSTL.
 - Added the PropertiesLoader utility.
 - Practiced Git and GitHub using the shared student repository.
@@ -53,7 +54,7 @@ exercises, the individual project, reviews, and related course work.
 - Completed the Inverse Captcha exercise.
 - Added Log4J logging.
 - Read puzzle input from a file.
-- Tested expected captcha results and missing-file behavior.
+- Tested expected captcha results and missing file behavior.
 - Used IntelliJ code coverage to review test coverage.
 - Reviewed instructor feedback from previous weeks.
 - Continued planning the Task Tracker individual project.
@@ -91,10 +92,10 @@ exercises, the individual project, reviews, and related course work.
 
 ### Work Completed
 
-- Practiced Hibernate One-to-Many relationships.
+- Practiced Hibernate One to Many relationships.
 - Created the Author entity.
 - Updated Book to use an Author entity instead of an author String.
-- Configured the Author-to-Book relationship with Hibernate.
+- Configured the Author to Book relationship with Hibernate.
 - Created AuthorDao CRUD operations.
 - Added AuthorDao unit tests.
 - Updated BookDao unit tests for the new relationship.
@@ -114,30 +115,255 @@ exercises, the individual project, reviews, and related course work.
 
 ## Week 6
 
-### Work Completed / In Progress
+### Work Completed
 
 - Reviewed instructor feedback for Task Tracker Checkpoint 1.
-- Expanded the Task Tracker problem statement to better explain the
-  problem the application solves.
+- Expanded the Task Tracker problem statement to better explain the problem the application solves.
 - Expanded user stories to include authentication requirements.
-- Added multiple planned One-to-Many relationships.
+- Added multiple planned One to Many relationships.
 - Added the required external API feature to the project plan.
-- Added the planned technologies to the README.
+- Added planned technologies to the README.
 - Expanded the project plan into more detailed development tasks.
-- Created separate low-fidelity wireframes for the application.
+- Created separate low fidelity wireframes for the application.
 - Linked the wireframes from the README.
-- Updated the project application flow.
-- Updated this course time log.
-- Began the Week 6 AWS deployment exercise.
-- Prepared the Task Tracker project for the first peer review.
-
-### Still To Complete This Week
-
-- Complete the Week 6 AWS deployment exercise.
-- Complete the first peer review.
-- Document feedback received during the peer review.
-- Make any appropriate project changes based on peer feedback.
+- Created the Task Tracker database ERD.
+- Updated the application flow.
+- Updated the Enterprise Java time log.
+- Worked through the Week 6 AWS deployment exercise.
+- Prepared the Task Tracker project for peer review.
+- Completed peer review work and reviewed feedback for future project changes.
 
 ### Time Spent
 
-**Total so far: 5 hours 20 minutes**
+**Total: 9 hours 10 minutes**
+
+---
+
+## Week 7
+
+### Work Completed
+
+- Added Hibernate dependencies to Task Tracker.
+- Created the User, Project, Category, and Task Hibernate entities.
+- Configured Hibernate mappings.
+- Created the GenericDao for database CRUD operations.
+- Added Log4J logging.
+- Created DAO unit tests.
+- Created and updated SQL test data.
+- Added relationships between User, Project, Category, and Task.
+- Added the User to Task relationship after reviewing entity design.
+- Updated the GenericDao to use the Criteria API.
+- Troubleshot entity relationships and Hibernate test behavior.
+- Updated tests based on relationship changes.
+- Addressed feedback related to the project database design.
+- Added AWS Cognito authentication.
+- Configured login and authentication callback handling.
+- Tested authentication behavior.
+
+### Time Spent
+
+**Total: 12 hours 30 minutes**
+
+---
+
+## Week 8
+
+### Work Completed
+
+- Continued development of the Task Tracker individual project.
+- Researched and selected Nager.Date for the external web service requirement.
+- Added Java code to consume the Nager.Date API.
+- Created the Holiday model and HolidayDao.
+- Parsed external API results into Java objects.
+- Tested retrieving United States holiday information.
+- Continued preparing the application for Checkpoint 3.
+- Reviewed authentication and deployment configuration.
+- Troubleshot application configuration and integration issues.
+- Continued testing the application with Hibernate and the external API.
+
+### Time Spent
+
+**Total: 9 hours 30 minutes**
+
+---
+
+## Week 9
+
+### Work Completed
+
+- Completed Individual Project Checkpoint 3 work.
+- Continued AWS and application deployment preparation.
+- Added Jersey and JAX RS support to Task Tracker.
+- Created the REST application configuration.
+- Created a REST service using the existing Task DAO.
+- Added an endpoint to retrieve all tasks.
+- Added the extra challenge endpoint to retrieve one task by ID.
+- Tested REST responses as JSON.
+- Worked with standalone Tomcat and WAR deployment.
+- Troubleshot local Tomcat deployment and 404 errors.
+- Verified the Task Tracker application could be packaged successfully.
+- Submitted the Week 9 REST service work for review.
+
+### Time Spent
+
+**Total: 11 hours 15 minutes**
+
+---
+
+## Week 10
+
+### Work Completed
+
+- Began the Enterprise Java team project.
+- Worked with the team to select the Movie Night API project.
+- Helped define the team project problem statement and scope.
+- Worked on the team resume and team charter.
+- Defined communication expectations and team ground rules.
+- Helped create the project plan and identify required resources and operations.
+- Divided entity and service responsibilities between team members.
+- Took responsibility for the Vote portion of the application.
+- Reviewed the Movie, MovieNight, and Vote relationship design.
+- Created branches and practiced the team Git and pull request workflow.
+- Participated in team check ins and code discussions.
+
+### Time Spent
+
+**Total: 9 hours 45 minutes**
+
+---
+
+## Week 11
+
+### Work Completed
+
+- Created the Vote entity for the Movie Night API.
+- Updated the MovieNight relationship to support votes.
+- Created the Vote DAO.
+- Created Vote DAO tests.
+- Tested Vote database operations.
+- Worked through relationship changes that affected multiple team members.
+- Used separate Git branches to prevent unfinished code from affecting main.
+- Created and reviewed pull requests.
+- Coordinated changes with teammates before merging.
+- Continued REST service planning for voting.
+- Reviewed team project feedback and adjusted code when needed.
+- Continued testing database connectivity and application configuration.
+
+### Time Spent
+
+**Total: 12 hours 30 minutes**
+
+---
+
+## Week 12
+
+### Work Completed
+
+- Created VoteService REST endpoints.
+- Added validation for vote requests.
+- Added vote result and winner calculation logic.
+- Refactored complex vote logic out of VoteService.
+- Created VoteCalculator so voting logic could be tested independently.
+- Created VoteCalculator unit tests.
+- Tested vote counting, a single winner, ties, and no vote situations.
+- Updated VoteService after review feedback.
+- Added VoteService to the REST application configuration.
+- Participated in pull request reviews and merges.
+- Assisted with testing the application against AWS RDS.
+- Tested deployed REST endpoints.
+- Reviewed API documentation.
+- Worked with the team on AWS Elastic Beanstalk deployment.
+- Helped prepare the final team project presentation.
+- Recorded and reviewed presentation material.
+- Participated in team project peer review and discussion.
+
+### Time Spent
+
+**Total: 13 hours**
+
+---
+
+## Week 13
+
+### Work Completed
+
+- Reviewed final team project feedback and completed remaining team project review work.
+- Returned focus to the Task Tracker individual project after completing the team project.
+- Reviewed the Individual Project final assessment requirements and grading expectations.
+- Reviewed instructor recommendations for final project cleanup and improvement.
+- Audited the existing Task Tracker project to determine which requirements were already complete.
+- Reviewed the current Hibernate entities, relationships, DAO classes, unit tests, authentication, external API integration, and REST service.
+- Reviewed the current JSP pages and application flow.
+- Identified missing user interface and CRUD functionality needed for the final MVP.
+- Planned the final Tasks, Projects, Categories, and Holidays pages.
+- Planned how tasks would be created, edited, completed, reopened, and deleted.
+- Reviewed how the authenticated Cognito user should connect to the application User entity.
+- Planned the change from storing only the authenticated username to storing the complete User object in the HTTP session.
+- Reviewed instructor feedback about using Hibernate entity relationships instead of repeatedly querying the database for a user's data.
+- Planned task ownership checks so users could only modify their own tasks.
+- Planned custom 404 and 500 error handling.
+- Reviewed the need to remove outdated TODO comments and check for `System.out`, `printStackTrace`, and JSP scriptlets.
+- Reviewed the README and identified outdated references to the originally planned Google Calendar API.
+- Planned the final testing process, including automated tests, local Tomcat testing, Cognito testing, CRUD testing, REST testing, and AWS deployment.
+- Created the `Final-MVP` branch to keep final project changes separate and safe.
+
+### Time Spent
+
+**Total: 8 hours 45 minutes**
+
+---
+
+## Week 14
+
+### Work Completed So Far
+
+- Updated GenericDao to retrieve an entity using a matching property.
+- Added a unit test for the new GenericDao property lookup.
+- Updated Cognito authentication to connect the authenticated username to a complete User entity.
+- Stored the complete User object in the HTTP session.
+- Updated User relationships so associated projects and tasks remain available to the application.
+- Updated ViewTasks to use the authenticated user's task relationship instead of loading all tasks.
+- Added project creation and viewing.
+- Added category creation and viewing.
+- Added task creation and editing.
+- Added task completion and reopening.
+- Added task deletion and ownership checks.
+- Added project and category selection to the task form.
+- Created the updated Task Tracker dashboard.
+- Added and styled the Projects, Categories, Tasks, Task Form, and Holidays pages.
+- Added responsive CSS styling.
+- Added custom 404 and 500 error pages.
+- Updated `web.xml` error handling.
+- Separated the local test Hibernate configuration from the AWS production database configuration.
+- Troubleshot failing tests caused by Hibernate connecting to the wrong database.
+- Ran the full Maven test suite with **22 tests passing**.
+- Built and deployed the WAR to standalone Tomcat.
+- Troubleshot the local Cognito callback configuration.
+- Successfully tested local authentication and logout.
+- Manually tested project creation and category creation.
+- Manually tested task creation, viewing, editing, completion, reopening, and deletion.
+- Successfully tested the Nager.Date holiday integration.
+- Successfully tested both REST task endpoints.
+- Successfully tested the custom 404 page.
+- Reviewed the source for `System.out`, `printStackTrace`, TODO comments, and JSP scriptlets.
+- Removed outdated TODO comments.
+- Updated the README to match the completed application.
+- Updated the Enterprise Java time log.
+
+### Remaining Final Work
+
+- Generate final HTML JavaDoc.
+- Perform the final Maven build and test.
+- Merge the final branch when ready.
+- Deploy the final WAR to AWS Elastic Beanstalk.
+- Verify the deployed application.
+- Record the final demonstration video.
+- Add the demonstration video link to the README.
+- Complete any remaining final peer review or assessment submission requirements.
+
+### Time Spent
+
+**Total so far: 8 hours 30 minutes**
+
+**Total Time Logged So Far**
+- 142 hours 10 minutes
