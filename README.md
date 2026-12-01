@@ -2,114 +2,125 @@
 
 ## Problem Statement
 
-People often keep track of tasks in several different places, such as
-calendars, notes, reminder applications, paper lists, and project management
-tools. Using multiple systems can make it difficult to see what still needs
-to be completed, which tasks are most important, and which tasks belong to
-a specific project.
+People often keep track of tasks in several different places, such as calendars, notes, reminder applications, paper lists, and project management tools. Using multiple systems can make it difficult to see what still needs to be completed, which tasks belong to a specific project, and how work is organized.
 
-Task Tracker will provide one focused location where users can organize
-their work into projects and categories, track due dates, update task
-information, and separate active work from completed work. The goal is to
-provide the useful features of a task management application without
-requiring the complexity of a larger team project management system.
+Task Tracker provides one focused location where authenticated users can organize work into projects and categories, track due dates, update task information, and separate active work from completed work. The goal is to provide useful task management features without requiring the complexity of a larger team project management system.
 
 ## Project Goal
 
-The goal of this project is to create an Enterprise Java web application
-that allows authenticated users to organize and manage their tasks. Users
-will be able to create projects, organize tasks into categories, add and
-update tasks, track completion, and view their current work.
+The goal of this project is to create an Enterprise Java web application that allows authenticated users to organize and manage their tasks.
 
-The application will use a relational database, Hibernate for database
-access, AWS Cognito for authentication, and an external API for an
-additional task-related feature.
+Users can:
+
+- Log in and log out using AWS Cognito.
+- Create and view projects.
+- Create and view categories.
+- Create tasks with a name, description, due date, project, and category.
+- Edit existing tasks.
+- Mark tasks complete or reopen completed tasks.
+- Delete tasks.
+- View active and completed tasks separately.
+- View United States holiday information from an external API.
+- Access task data through REST endpoints.
 
 ## Technologies
 
-Planned and currently used technologies include:
+Technologies used in Task Tracker include:
 
 - Java
 - Maven
 - Hibernate / JPA
 - MySQL
 - JSP
+- JSTL
 - Servlets
 - JUnit
 - Log4J
 - Tomcat
+- Jersey / JAX-RS
+- JSON
 - Git and GitHub
-- AWS
+- AWS Elastic Beanstalk
+- AWS RDS
 - AWS Cognito
-- Google Calendar API
-- REST API integration
+- Nager.Date API
 
-## Chosen Web Service / API
+## External Web Service
 
-Task Tracker will use the Google Calendar API.
+Task Tracker consumes the Nager.Date public API.
 
-The planned feature will allow a user to add a task and its due date to
-their Google Calendar. This will allow Task Tracker to work with a calendar
-service that users may already use for scheduling.
+The application provides a United States Holidays page that retrieves holiday information for the current year and displays the holiday date and name.
 
-The API integration will be implemented later in the project when REST API
-consumption is covered in the course.
+Nager.Date:
+
+https://date.nager.at/
+
+This feature demonstrates consuming an external REST API using Java.
 
 ## User Stories
 
-### MVP User Stories
+### Authentication
 
-#### Authentication
-
-- As a new user, I want to create an account so that I can save my own task
-  information.
+- As a new user, I want to create an account so that I can save my own task information.
 - As a returning user, I want to log in so that I can access my tasks.
 - As a user, I want to log out so that my account remains secure.
-- As a user, I want to reset my password if I forget it so that I can regain
-  access to my account.
+- As a user, I want to reset my password if I forget it so that I can regain access to my account.
 
-#### Projects and Categories
+### Projects and Categories
 
 - As a user, I want to create a project so that I can group related tasks.
-- As a user, I want to view my projects so that I can see how my work is
-  organized.
-- As a user, I want to assign a task to a project so that related tasks stay
-  together.
-- As a user, I want to assign a category to a task so that I can organize
-  tasks by type.
+- As a user, I want to view my projects so that I can see how my work is organized.
+- As a user, I want to assign a task to a project so that related tasks stay together.
+- As a user, I want to assign a category to a task so that I can organize tasks by type.
 
-#### Tasks
+### Tasks
 
-- As a user, I want to add a task so that I can keep track of work that needs
-  to be completed.
-- As a user, I want to give a task a description so that I know what needs to
-  be done.
-- As a user, I want to add a due date to a task so that I know when it should
-  be completed.
+- As a user, I want to add a task so that I can keep track of work that needs to be completed.
+- As a user, I want to give a task a description so that I know what needs to be done.
+- As a user, I want to add a due date to a task so that I know when it should be completed.
 - As a user, I want to edit a task so that I can update its information.
 - As a user, I want to delete a task that I no longer need.
-- As a user, I want to mark a task as complete so that I can track my
-  progress.
-- As a user, I want to view active and completed tasks separately so that I
-  can focus on unfinished work.
+- As a user, I want to mark a task as complete so that I can track my progress.
+- As a user, I want to reopen a completed task if more work is needed.
+- As a user, I want to view active and completed tasks separately so that I can focus on unfinished work.
 
-#### External API
+### External API
 
-- As a user, I want to add a task and its due date to Google Calendar so that
-  I can see my tasks alongside my existing schedule.
+- As a user, I want to view United States holidays so that I can consider upcoming holidays when planning my tasks and due dates.
 
-### Future User Stories
+## Future User Stories
 
-- As a user, I want to filter tasks by project or category so that I can
-  quickly find specific work.
-- As a user, I want to sort tasks by due date so that upcoming work appears
-  first.
-- As a user, I want to assign a priority to a task so that I can identify
-  important work quickly.
+- As a user, I want to filter tasks by project or category so that I can quickly find specific work.
+- As a user, I want to sort tasks by due date so that upcoming work appears first.
+- As a user, I want to assign a priority to a task so that I can identify important work quickly.
 
 ## Database Relationships
 
-The planned database will contain multiple one-to-many relationships.
+Task Tracker uses multiple one-to-many relationships.
+
+### User to Project
+
+One user can have many projects.
+
+```text
+User
+   |
+   | One-to-Many
+   v
+Project
+```
+
+### User to Task
+
+One user can have many tasks.
+
+```text
+User
+   |
+   | One-to-Many
+   v
+Task
+```
 
 ### Project to Task
 
@@ -135,186 +146,219 @@ Category
 Task
 ```
 
-## Screen Design
+## Application Architecture
 
-The low-fidelity screen designs and application flow are documented in
-[Task Tracker Wireframes](docs/wireframes.md).
+Task Tracker follows a layered structure.
 
-## Database Design
+### Entity Layer
 
-The planned database relationships are documented in the
-[Task Tracker ERD](docs/erd.md).
+Entity classes represent database information and Hibernate relationships.
+
+Main entities:
+
+- User
+- Project
+- Category
+- Task
+
+### Persistence Layer
+
+The application uses Hibernate and JPA for database access.
+
+`GenericDao` provides database operations such as:
+
+- Insert
+- Retrieve
+- Update
+- Delete
+- Retrieve all records
+- Retrieve a record by a matching property
+
+### Controller Layer
+
+Servlet controllers handle browser requests, validate user input, interact with entities and DAOs, and forward users to JSP pages.
+
+### View Layer
+
+JSP and JSTL are used to display application information.
+
+The interface includes:
+
+- Dashboard
+- Task list
+- Task form
+- Project management
+- Category management
+- United States Holidays
+- Custom error pages
+
+### Authentication
+
+AWS Cognito provides user authentication.
+
+After authentication, the application retrieves the matching `User` entity and stores the complete user object in the HTTP session. This allows the application to access the user's associated projects and tasks through Hibernate relationships.
+
+### External API
+
+`HolidayDao` consumes the Nager.Date API and provides holiday data to the application.
+
+### REST Service
+
+Task Tracker also provides REST endpoints using Jersey and JAX-RS.
+
+## REST Endpoints
+
+### Get All Tasks
+
+```text
+GET /services/tasks
+```
+
+Returns all available tasks as JSON.
+
+### Get One Task
+
+```text
+GET /services/tasks/{id}
+```
+
+Returns one task using its database ID.
+
+If the requested task does not exist, the service returns a task not found response.
 
 ## Application Flow
 
-1. A new user creates an account or an existing user logs in.
-2. The user reaches the Task Tracker dashboard.
-3. The dashboard displays the user's active and completed tasks.
-4. The user can create projects and categories to organize tasks.
-5. The user can add a task with a description, due date, project, and
-   category.
-6. The new task appears in the active task list.
-7. The user can edit, complete, or delete an active task.
-8. Completed tasks move to the completed task view.
-9. The user can add task due-date information to Google Calendar.
-10. The user can log out when finished.
+1. A new user creates an account or an existing user logs in through AWS Cognito.
+2. The authenticated user reaches the Task Tracker dashboard.
+3. The user can create projects and categories.
+4. The user can create a task with a name, description, due date, project, and category.
+5. The new task appears under Active Tasks.
+6. The user can edit, complete, reopen, or delete the task.
+7. Completed tasks appear separately from active tasks.
+8. The user can view United States holiday information retrieved from Nager.Date.
+9. The user can log out when finished.
 
-## Project Plan
+## Screen Design
 
-### Week 4 - Planning and Checkpoint 1
+The original screen designs and application flow are documented in:
 
-- Define the application problem.
-- Identify MVP and future user stories.
-- Create initial screen designs.
-- Create the application flow.
-- Create the initial project schedule.
-- Submit Checkpoint 1 for instructor feedback.
+[Task Tracker Wireframes](docs/wireframes.md)
 
-### Week 5 - Hibernate Practice and Project Design
+## Database Design
 
-- Practice Hibernate One-to-Many relationships.
-- Review how entities, DAOs, and unit tests work together.
-- Continue refining the Task Tracker database design.
-- Review Checkpoint 1 requirements.
+The database relationships are documented in:
 
-### Week 6 - Checkpoint Revisions and Peer Review
+[Task Tracker ERD](docs/erd.md)
 
-- Review instructor Checkpoint 1 feedback.
-- Expand the problem statement.
-- Add all required project user stories.
-- Add planned technologies to the README.
-- Add multiple One-to-Many relationships.
-- Select the Google Calendar API.
-- Expand the project plan into detailed development tasks.
-- Create project wireframes.
-- Create the database ERD.
-- Update the course time log.
-- Complete the first peer review.
-- Document feedback received during the review.
+## Testing
 
-### Week 7 - Database, Hibernate, and Authentication
+The project includes JUnit tests for the persistence layer.
 
-#### Project
+Current automated test result:
 
-- Create the project database table.
-- Create the Project entity.
-- Configure Hibernate mapping for Project.
-- Use the course Generic DAO for database access.
-- Create unit tests for Project database operations.
+```text
+22 tests passing
+```
 
-#### Category
+The final application was also manually tested for:
 
-- Create the category database table.
-- Create the Category entity.
-- Configure Hibernate mapping for Category.
-- Use the course Generic DAO for database access.
-- Create unit tests for Category database operations.
+- AWS Cognito login
+- Logout
+- Project creation
+- Category creation
+- Task creation
+- Task display
+- Task editing
+- Task completion
+- Task reopening
+- Task deletion
+- Nager.Date holiday retrieval
+- REST retrieval of all tasks
+- REST retrieval of one task by ID
+- Custom 404 error handling
 
-#### Task
+## Error Handling
 
-- Create the task database table.
-- Add foreign keys for Project and Category.
-- Create the Task entity.
-- Configure the One-to-Many relationships.
-- Use the course Generic DAO for Task CRUD operations.
-- Create unit tests for Task database operations.
-- Test the entity relationships.
-- Add Log4J logging.
+Task Tracker includes custom error pages for:
 
-#### Authentication
+- 404 Page Not Found
+- 500 Internal Server Error
 
-- Configure AWS Cognito.
-- Implement account registration.
-- Implement login.
-- Implement logout.
-- Implement password reset.
+The application uses Log4J for application logging and does not use `System.out` or `printStackTrace` for application error reporting.
 
-### Week 8 - REST API
+## Project Plan and Development Progress
 
-- Review the Google Calendar API documentation.
-- Test the Google Calendar API using the tools introduced in class.
-- Create Java code that consumes the Google Calendar API.
-- Connect task due-date information to the calendar feature.
-- Test adding a task due date to Google Calendar.
+### Planning and Design
 
-### Week 9 - Web Interface and AWS
+- Defined the application problem.
+- Created MVP and future user stories.
+- Created wireframes.
+- Created the database ERD.
+- Planned database relationships.
+- Selected required technologies.
 
-#### View Tasks
+### Database and Hibernate
 
-- Create a controller that retrieves task data.
-- Create a JSP that displays tasks.
-- Display active tasks.
-- Display completed tasks.
+- Created User, Project, Category, and Task entities.
+- Configured Hibernate relationships.
+- Implemented database access using Generic DAO.
+- Added DAO unit tests.
+- Added Log4J logging.
 
-#### Add Tasks
+### Authentication
 
-- Create the add-task form.
-- Create the controller logic for adding a task.
-- Connect the form to Hibernate.
-- Verify the new task displays after it is created.
+- Configured AWS Cognito.
+- Implemented authentication.
+- Connected authenticated Cognito users to Task Tracker users.
+- Stored the complete User entity in the HTTP session.
 
-#### Edit and Complete Tasks
+### External API
 
-- Create the edit-task form.
-- Create controller logic for updating tasks.
-- Add the ability to mark a task complete.
-- Verify changes are saved to the database.
+- Integrated Nager.Date.
+- Created Java code to retrieve United States holiday information.
+- Added a holiday page to the user interface.
 
-#### Delete Tasks
+### REST Service
 
-- Add the delete-task action.
-- Connect delete functionality to Hibernate.
-- Verify deleted tasks are removed from the database.
+- Added Jersey and JAX-RS.
+- Added `/services/tasks`.
+- Added `/services/tasks/{id}`.
+- Tested JSON responses.
 
-#### Deployment
+### User Interface and CRUD
 
-- Deploy the application to AWS.
-- Connect the deployed application to its database.
-- Verify authentication works.
-- Verify database information displays in JSP pages.
+- Added a responsive interface.
+- Added project management.
+- Added category management.
+- Added task creation.
+- Added task editing.
+- Added task completion and reopening.
+- Added task deletion.
+- Added active and completed task views.
+- Added custom error pages.
 
-### Week 10
+### Testing and Review
 
-- Add project management screens.
-- Add category management screens.
-- Connect project and category selection to task forms.
-- Test the complete One-to-Many relationships.
+- Completed automated JUnit testing.
+- Completed manual application testing.
+- Completed peer and instructor review checkpoints.
+- Made revisions based on feedback.
+- Reviewed the project for `System.out`, `printStackTrace`, TODO comments, and JSP scriptlets.
 
-### Week 11
+## Deployment
 
-- Continue implementing remaining MVP stories.
-- Improve task filtering and organization.
-- Add unit tests for new functionality.
+Task Tracker is designed for deployment using:
 
-### Week 12
+- AWS Elastic Beanstalk
+- AWS RDS
+- AWS Cognito
 
-- Continue application testing.
-- Correct problems discovered during testing.
-- Review application usability and navigation.
+The final application WAR is deployed to Elastic Beanstalk and connects to the AWS RDS MySQL database.
 
-### Week 13
+## Demo Video
 
-- Complete remaining MVP development.
-- Verify Google Calendar API integration.
-- Verify authentication and authorization.
-- Review application logging and error handling.
+A link to the final application demonstration will be added after the final recording.
 
-### Week 14
+## JavaDoc
 
-- Complete the second peer code review.
-- Document feedback received.
-- Make changes based on peer and instructor feedback.
-
-### Week 15
-
-- Complete final application testing.
-- Generate JavaDoc documentation.
-- Update the README with final application information.
-- Verify the deployed application is working correctly.
-- Prepare the final presentation and demonstration.
-
-### Week 16
-
-- Complete final corrections.
-- Present the finished application.
-- Record and publish the final application demonstration.
+HTML JavaDoc documentation will be generated from the final source code and included with the project documentation.
