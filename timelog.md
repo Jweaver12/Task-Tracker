@@ -315,7 +315,7 @@ Time totals are approximate and include development, testing, troubleshooting, d
 
 ## Week 14
 
-### Work Completed So Far
+### Work Completed
 
 - Updated GenericDao to retrieve an entity using a matching property.
 - Added a unit test for the new GenericDao property lookup.
@@ -349,21 +349,38 @@ Time totals are approximate and include development, testing, troubleshooting, d
 - Removed outdated TODO comments.
 - Updated the README to match the completed application.
 - Updated the Enterprise Java time log.
+- Generated the final HTML JavaDoc documentation.
+- Performed the final Maven clean, test, and package build.
+- Confirmed all **22 automated tests passed** after the final changes.
+- Merged the final project branch into `main`.
+- Built and deployed the final WAR to AWS Elastic Beanstalk.
+- Troubleshot and corrected the AWS Cognito production callback configuration.
+- Verified authentication and logout on the deployed AWS application.
+- Registered and tested a second Cognito account to verify new user creation and user specific data.
+- Verified that projects and tasks remain associated with the authenticated user.
+- Tested project, category, and task functionality on the deployed AWS application.
+- Verified task creation, editing, completion, reopening, and deletion on AWS.
+- Verified the Nager.Date holiday integration on AWS.
+- Verified the REST task endpoints on AWS.
+- Verified the custom 404 page on AWS.
+- Installed and configured MySQL Workbench to connect to the AWS RDS database.
+- Reviewed and removed unused duplicate category records from the AWS database.
+- Added validation to prevent duplicate category names.
+- Added case insensitive duplicate checking so names such as `Personal` and `personal` cannot both be created.
+- Rebuilt and redeployed the WAR after adding duplicate category validation.
+- Verified duplicate category prevention on the deployed AWS application.
+- Performed final application testing and confirmed the project is ready for peer review.
 
 ### Remaining Final Work
 
-- Generate final HTML JavaDoc.
-- Perform the final Maven build and test.
-- Merge the final branch when ready.
-- Deploy the final WAR to AWS Elastic Beanstalk.
-- Verify the deployed application.
+- Complete the final peer review process and address any useful feedback.
 - Record the final demonstration video.
 - Add the demonstration video link to the README.
-- Complete any remaining final peer review or assessment submission requirements.
+- Complete the final assessment submission requirements.
 
 ### Time Spent
 
-**Total so far: 8 hours 30 minutes**
+**Total: 12 hours 45 minutes**
 
 **Total Time Logged So Far**
-- 142 hours 10 minutes
+- **146 hours 25 minutes**

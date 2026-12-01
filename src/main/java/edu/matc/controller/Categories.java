@@ -45,10 +45,23 @@ public class Categories extends HttpServlet {
             return;
         }
 
+        String trimmedName = name.trim();
+
         GenericDao<Category> categoryDao =
                 new GenericDao<>(Category.class);
 
-        categoryDao.insert(new Category(name.trim()));
+        for (Category category : categoryDao.getAll()) {
+            if (category.getName().equalsIgnoreCase(trimmedName)) {
+                request.setAttribute(
+                        "error",
+                        "That category already exists.");
+
+                showCategories(request, response);
+                return;
+            }
+        }
+
+        categoryDao.insert(new Category(trimmedName));
 
         response.sendRedirect(
                 request.getContextPath() + "/categories");
