@@ -1,7 +1,7 @@
 package edu.matc.controller;
 
 import edu.matc.entity.Task;
-import edu.matc.persistence.GenericDao;
+import edu.matc.entity.User;
 
 import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
@@ -10,10 +10,9 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.util.List;
 
 /**
- * Displays tasks from the database.
+ * Displays tasks for the signed in user.
  *
  * @author JaQuan Weaver
  */
@@ -21,7 +20,9 @@ import java.util.List;
 public class ViewTasks extends HttpServlet {
 
     /**
-     * Retrieves all tasks and sends them to the tasks JSP.
+     * Sends the signed in user to the task dashboard.
+     * The user's tasks are available through the User object stored
+     * in the HTTP session during authentication.
      *
      * @param request servlet request
      * @param response servlet response
@@ -33,12 +34,26 @@ public class ViewTasks extends HttpServlet {
                          HttpServletResponse response)
             throws ServletException, IOException {
 
-        GenericDao<Task> taskDao =
-                new GenericDao<>(Task.class);
+        User user = (User) request.getSession().getAttribute("user");
 
-        List<Task> tasks = taskDao.getAll();
+        if (user == null) {
+            response.sendRedirect(request.getContextPath() + "/logIn");
+            return;
+        }
 
-        request.setAttribute("tasks", tasks);
+        boolean hasActiveTasks = false;
+        boolean hasCompletedTasks = false;
+
+        for (Task task : user.getTasks()) {
+            if (task.isCompleted()) {
+                hasCompletedTasks = true;
+            } else {
+                hasActiveTasks = true;
+            }
+        }
+
+        request.setAttribute("hasActiveTasks", hasActiveTasks);
+        request.setAttribute("hasCompletedTasks", hasCompletedTasks);
 
         RequestDispatcher dispatcher =
                 request.getRequestDispatcher("/tasks.jsp");

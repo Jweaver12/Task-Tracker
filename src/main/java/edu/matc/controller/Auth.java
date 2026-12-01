@@ -10,6 +10,8 @@ import edu.matc.auth.CognitoTokenHeader;
 import edu.matc.auth.Keys;
 import edu.matc.auth.KeysItem;
 import edu.matc.auth.TokenResponse;
+import edu.matc.entity.User;
+import edu.matc.persistence.GenericDao;
 import edu.matc.util.PropertiesLoader;
 import org.apache.commons.io.FileUtils;
 import org.apache.logging.log4j.LogManager;
@@ -96,8 +98,16 @@ public class Auth extends HttpServlet implements PropertiesLoader {
                 TokenResponse tokenResponse = getToken(authRequest);
                 String userName = validate(tokenResponse);
 
-                request.setAttribute("userName", userName);
-                request.getSession().setAttribute("userName", userName);
+                GenericDao<User> userDao = new GenericDao<>(User.class);
+                User user = userDao.getByPropertyEqual("username", userName);
+
+                if (user == null) {
+                    user = new User(userName);
+                    int id = userDao.insert(user);
+                    user.setId(id);
+                }
+
+                request.getSession().setAttribute("user", user);
 
             } catch (IOException e) {
                 logger.error(

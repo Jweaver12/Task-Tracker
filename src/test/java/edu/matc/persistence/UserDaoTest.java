@@ -29,6 +29,19 @@ class UserDaoTest extends DaoTestBase {
     }
 
     /**
+     * Verifies a user can be retrieved by a property value.
+     */
+    @Test
+    void getByPropertyEqualSuccess() {
+        User retrievedUser =
+                userDao.getByPropertyEqual("username", "jweaver");
+
+        assertNotNull(retrievedUser);
+        assertEquals(1, retrievedUser.getId());
+        assertEquals("jweaver", retrievedUser.getUsername());
+    }
+
+    /**
      * Verifies a user can be inserted.
      */
     @Test

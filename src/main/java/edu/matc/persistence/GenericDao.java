@@ -47,6 +47,33 @@ public class GenericDao<T> {
     }
 
     /**
+     * Gets one entity where a property matches the provided value.
+     *
+     * @param propertyName entity property to search
+     * @param value value to match
+     * @return matching entity or null when no match is found
+     */
+    public T getByPropertyEqual(String propertyName, Object value) {
+        try (Session session = sessionFactory.openSession()) {
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+
+            CriteriaQuery<T> query = builder.createQuery(type);
+            Root<T> root = query.from(type);
+
+            query.select(root)
+                    .where(builder.equal(root.get(propertyName), value));
+
+            List<T> results = session.createQuery(query).getResultList();
+
+            if (results.isEmpty()) {
+                return null;
+            }
+
+            return results.get(0);
+        }
+    }
+
+    /**
      * Updates an entity.
      *
      * @param entity entity to update
