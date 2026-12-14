@@ -4,7 +4,9 @@
 
 People often keep track of tasks in several different places, such as calendars, notes, reminder applications, paper lists, and project management tools. Using multiple systems can make it difficult to see what still needs to be completed, which tasks belong to a specific project, and how work is organized.
 
-Task Tracker provides one focused location where authenticated users can organize work into projects and categories, track due dates, update task information, and separate active work from completed work. The goal is to provide useful task management features without requiring the complexity of a larger team project management system.
+Task Tracker provides one focused location where authenticated users can organize work into projects and categories, track due dates, update task information, and separate active work from completed work.
+
+The application is designed to provide useful personal task management without requiring the complexity of a larger team project management system. Task Tracker also helps users identify when a due date falls on a United States public holiday so that holiday schedules can be considered while planning work.
 
 ## Project Goal
 
@@ -12,15 +14,19 @@ The goal of this project is to create an Enterprise Java web application that al
 
 Users can:
 
-- Log in and log out using AWS Cognito.
+- Register and log in using AWS Cognito.
+- Log out securely.
+- Reset their password through AWS Cognito.
 - Create and view projects.
 - Create and view categories.
 - Create tasks with a name, description, due date, project, and category.
 - Edit existing tasks.
-- Mark tasks complete or reopen completed tasks.
+- Mark tasks complete.
+- Reopen completed tasks.
 - Delete tasks.
 - View active and completed tasks separately.
-- View United States holiday information from an external API.
+- View United States holiday information from Nager.Date.
+- Receive a warning when a task due date falls on a United States public holiday.
 - Access task data through REST endpoints.
 
 ## Technologies
@@ -47,15 +53,27 @@ Technologies used in Task Tracker include:
 
 ## External Web Service
 
-Task Tracker consumes the Nager.Date public API.
+Task Tracker consumes the Nager.Date public holiday API using Java.
 
-The application provides a United States Holidays page that retrieves holiday information for the current year and displays the holiday date and name.
+The application provides a United States Holidays page that retrieves holiday information and displays the holiday date and name.
+
+Holiday information is also integrated directly into task management. When the due date of a task matches a United States public holiday returned by Nager.Date, the Tasks page displays a warning on that task card with the name of the holiday.
+
+For example:
+
+```text
+Due: 2026-12-25
+
+⚠ This task is due on Christmas Day.
+```
+
+If Nager.Date is temporarily unavailable, Task Tracker continues displaying the user's tasks normally. The API error is logged and the user is notified that holiday warning information is temporarily unavailable.
 
 Nager.Date:
 
 https://date.nager.at/
 
-This feature demonstrates consuming an external REST API using Java.
+This integration demonstrates consuming an external REST API using Java and applying the returned data to the main functionality of the application.
 
 ## User Stories
 
@@ -72,6 +90,7 @@ This feature demonstrates consuming an external REST API using Java.
 - As a user, I want to view my projects so that I can see how my work is organized.
 - As a user, I want to assign a task to a project so that related tasks stay together.
 - As a user, I want to assign a category to a task so that I can organize tasks by type.
+- As a user, I want duplicate category names prevented so that the category list remains organized.
 
 ### Tasks
 
@@ -87,8 +106,11 @@ This feature demonstrates consuming an external REST API using Java.
 ### External API
 
 - As a user, I want to view United States holidays so that I can consider upcoming holidays when planning my tasks and due dates.
+- As a user, I want to receive a warning when a task is due on a public holiday so that I can adjust my planning if necessary.
 
 ## Future User Stories
+
+The following ideas were identified during the original project planning but are not part of the completed MVP:
 
 - As a user, I want to filter tasks by project or category so that I can quickly find specific work.
 - As a user, I want to sort tasks by due date so that upcoming work appears first.
@@ -146,9 +168,11 @@ Category
 Task
 ```
 
+Categories are shared organizational labels while projects and tasks belong to the authenticated user.
+
 ## Application Architecture
 
-Task Tracker follows a layered structure.
+Task Tracker follows a layered application structure.
 
 ### Entity Layer
 
@@ -161,26 +185,41 @@ Main entities:
 - Category
 - Task
 
+The `User` entity maintains relationships to the user's projects and tasks and provides helper methods for locating an owned project or task by ID.
+
 ### Persistence Layer
 
 The application uses Hibernate and JPA for database access.
 
-`GenericDao` provides database operations such as:
+`GenericDao` provides common database operations such as:
 
 - Insert
-- Retrieve
+- Retrieve by ID
 - Update
 - Delete
 - Retrieve all records
-- Retrieve a record by a matching property
+- Retrieve a record using a matching property
+
+`HolidayDao` handles communication with the Nager.Date API.
 
 ### Controller Layer
 
-Servlet controllers handle browser requests, validate user input, interact with entities and DAOs, and forward users to JSP pages.
+Servlet controllers handle browser requests, validate user input, interact with entities and DAOs, log important application events, and forward users to JSP pages.
+
+Main controllers include:
+
+- Authentication
+- Task viewing
+- Task creation and editing
+- Task completion and reopening
+- Task deletion
+- Project management
+- Category management
+- Holiday information
 
 ### View Layer
 
-JSP and JSTL are used to display application information.
+JSP and JSTL are used to display application information while keeping Java business logic out of the view.
 
 The interface includes:
 
@@ -192,19 +231,34 @@ The interface includes:
 - United States Holidays
 - Custom error pages
 
+A reusable JSP fragment is used for task cards to reduce duplicated markup between active and completed tasks.
+
 ### Authentication
 
-AWS Cognito provides user authentication.
+AWS Cognito provides third party authentication.
 
-After authentication, the application retrieves the matching `User` entity and stores the complete user object in the HTTP session. This allows the application to access the user's associated projects and tasks through Hibernate relationships.
+After Cognito authenticates the user, Task Tracker retrieves the matching `User` entity from the database. If the user does not already exist in the application database, a new User record is created.
+
+The complete `User` object is then stored in the HTTP session.
+
+This allows Task Tracker to use Hibernate relationships to access projects and tasks belonging to the authenticated user.
 
 ### External API
 
-`HolidayDao` consumes the Nager.Date API and provides holiday data to the application.
+`HolidayDao` consumes the Nager.Date API.
+
+Holiday data is used in two places:
+
+1. The Holidays page displays United States holiday information.
+2. The Tasks page compares task due dates against returned holidays and warns the user when a task falls on a public holiday.
+
+Holiday API configuration is stored in a properties file rather than being hard coded throughout the Java source.
 
 ### REST Service
 
-Task Tracker also provides REST endpoints using Jersey and JAX-RS.
+Task Tracker provides REST endpoints using Jersey and JAX-RS.
+
+The REST service uses `GenericDao<Task>` for database access and returns task information as JSON.
 
 ## REST Endpoints
 
@@ -224,19 +278,31 @@ GET /services/tasks/{id}
 
 Returns one task using its database ID.
 
-If the requested task does not exist, the service returns a task not found response.
+If the requested task does not exist:
+
+```text
+HTTP 404
+```
+
+Unexpected database or application failures are logged and return:
+
+```text
+HTTP 500
+```
 
 ## Application Flow
 
-1. A new user creates an account or an existing user logs in through AWS Cognito.
+1. A new user registers or an existing user logs in through AWS Cognito.
 2. The authenticated user reaches the Task Tracker dashboard.
 3. The user can create projects and categories.
 4. The user can create a task with a name, description, due date, project, and category.
-5. The new task appears under Active Tasks.
-6. The user can edit, complete, reopen, or delete the task.
-7. Completed tasks appear separately from active tasks.
-8. The user can view United States holiday information retrieved from Nager.Date.
-9. The user can log out when finished.
+5. The task appears under Active Tasks.
+6. Task Tracker compares the due date to United States holiday data from Nager.Date.
+7. If the due date falls on a public holiday, a warning appears on the task card.
+8. The user can edit, complete, reopen, or delete the task.
+9. Completed tasks appear separately from active tasks.
+10. The user can view United States holiday information on the Holidays page.
+11. The user can log out when finished.
 
 ## Screen Design
 
@@ -252,20 +318,38 @@ The database relationships are documented in:
 
 ## Testing
 
-The project includes JUnit tests for the persistence layer.
+The project includes JUnit tests for database persistence, entity relationships, DAO functionality, and supporting application behavior.
 
 Current automated test result:
 
 ```text
-22 tests passing
+24 tests passing
+0 failures
+0 errors
 ```
 
-The final application was also manually tested for:
+Final testing included:
 
+- User retrieval
+- User property lookup
+- User project lookup
+- User task lookup
+- Project CRUD
+- Category CRUD
+- Task CRUD
+- Task relationship persistence
+- Task description updates
+- Task due date updates
+- Task completion updates
+- Cascade and relationship behavior
 - AWS Cognito login
-- Logout
+- AWS Cognito logout
+- New user registration
+- User specific project and task data
 - Project creation
 - Category creation
+- Duplicate category validation
+- Case insensitive duplicate category validation
 - Task creation
 - Task display
 - Task editing
@@ -273,9 +357,14 @@ The final application was also manually tested for:
 - Task reopening
 - Task deletion
 - Nager.Date holiday retrieval
+- Task holiday warnings
 - REST retrieval of all tasks
 - REST retrieval of one task by ID
+- REST 404 behavior for a missing task
 - Custom 404 error handling
+- AWS deployment behavior
+
+Automated persistence tests use a separate local test Hibernate configuration so that tests do not modify the AWS production database.
 
 ## Error Handling
 
@@ -284,7 +373,25 @@ Task Tracker includes custom error pages for:
 - 404 Page Not Found
 - 500 Internal Server Error
 
-The application uses Log4J for application logging and does not use `System.out` or `printStackTrace` for application error reporting.
+Controllers validate submitted information and provide useful messages when input is missing or invalid.
+
+Task create, update, delete, and completion operations include logging and error handling.
+
+The Nager.Date integration handles:
+
+- Interrupted requests
+- HTTP/API failures
+- Empty API responses
+- Unexpected errors
+
+If holiday information cannot be loaded, normal Task Tracker functionality remains available.
+
+The REST service returns:
+
+- HTTP 404 when a requested task does not exist
+- HTTP 500 when an unexpected database or service failure occurs
+
+The application uses Log4J for application logging and does not use `System.out.println` or `printStackTrace` for application error reporting.
 
 ## Project Plan and Development Progress
 
@@ -296,6 +403,7 @@ The application uses Log4J for application logging and does not use `System.out`
 - Created the database ERD.
 - Planned database relationships.
 - Selected required technologies.
+- Planned authentication and external API integration.
 
 ### Database and Hibernate
 
@@ -304,50 +412,72 @@ The application uses Log4J for application logging and does not use `System.out`
 - Implemented database access using Generic DAO.
 - Added DAO unit tests.
 - Added Log4J logging.
+- Added user helper methods for retrieving owned projects and tasks.
 
 ### Authentication
 
 - Configured AWS Cognito.
-- Implemented authentication.
+- Implemented registration and login.
+- Implemented logout.
 - Connected authenticated Cognito users to Task Tracker users.
 - Stored the complete User entity in the HTTP session.
+- Verified separate user data using an additional Cognito account.
 
 ### External API
 
-- Integrated Nager.Date.
+- Researched and selected Nager.Date.
 - Created Java code to retrieve United States holiday information.
-- Added a holiday page to the user interface.
+- Added a Holidays page.
+- Added API error handling.
+- Moved API configuration into a properties file.
+- Integrated Nager.Date directly into task planning.
+- Added warnings when a task due date falls on a public holiday.
 
 ### REST Service
 
 - Added Jersey and JAX-RS.
 - Added `/services/tasks`.
 - Added `/services/tasks/{id}`.
-- Tested JSON responses.
+- Added JSON responses.
+- Added 404 handling for nonexistent tasks.
+- Added logging and 500 handling for unexpected failures.
+- Tested REST endpoints on AWS.
 
 ### User Interface and CRUD
 
 - Added a responsive interface.
 - Added project management.
 - Added category management.
+- Added duplicate category validation.
 - Added task creation.
 - Added task editing.
 - Added task completion and reopening.
 - Added task deletion.
 - Added active and completed task views.
+- Added holiday due date warnings.
 - Added custom error pages.
+- Reduced repeated task card markup using a reusable JSP fragment.
 
 ### Testing and Review
 
 - Completed automated JUnit testing.
 - Completed manual application testing.
-- Completed peer and instructor review checkpoints.
-- Made revisions based on feedback.
+- Completed design and code reviews.
+- Reviewed peer and instructor feedback.
+- Refactored `TaskForm` into smaller responsibilities.
+- Moved repeated project and task lookup logic into the `User` entity.
+- Improved controller JavaDoc.
+- Improved controller logging and error handling.
+- Improved REST error handling.
+- Improved Nager.Date error handling.
+- Added additional unit tests.
+- Increased the automated test suite from 22 to 24 passing tests.
 - Reviewed the project for `System.out`, `printStackTrace`, TODO comments, and JSP scriptlets.
+- Regenerated final HTML JavaDoc after the final source changes.
 
 ## Deployment
 
-Task Tracker is designed for deployment using:
+Task Tracker is deployed using:
 
 - AWS Elastic Beanstalk
 - AWS RDS
@@ -355,10 +485,47 @@ Task Tracker is designed for deployment using:
 
 The final application WAR is deployed to Elastic Beanstalk and connects to the AWS RDS MySQL database.
 
+The final deployed version was manually tested using the production AWS environment.
+
 ## Demo Video
 
-A link to the final application demonstration will be added after the final recording.
+A link to the final completed application demonstration will be added after the final recording.
 
 ## JavaDoc
 
-HTML JavaDoc documentation will be generated from the final source code and included with the project documentation.
+Final HTML JavaDoc documentation is included in:
+
+```text
+docs/javadocs/
+```
+
+The JavaDoc home page is:
+
+```text
+docs/javadocs/index.html
+```
+
+## Final Project Status
+
+The completed Task Tracker includes:
+
+- Authentication with AWS Cognito
+- User specific data
+- Hibernate / JPA database access
+- Multiple one-to-many relationships
+- Full task CRUD functionality
+- Project and category management
+- Input validation
+- Duplicate category prevention
+- Log4J logging
+- JUnit testing
+- External API consumption using Java
+- Meaningful Nager.Date task integration
+- REST endpoints
+- REST error handling
+- Custom application error pages
+- Responsive JSP interface
+- AWS Elastic Beanstalk deployment
+- AWS RDS database hosting
+- HTML JavaDoc
+- Git and GitHub version control

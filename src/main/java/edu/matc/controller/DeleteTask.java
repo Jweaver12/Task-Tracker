@@ -3,6 +3,8 @@ package edu.matc.controller;
 import edu.matc.entity.Task;
 import edu.matc.entity.User;
 import edu.matc.persistence.GenericDao;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -19,6 +21,16 @@ import java.io.IOException;
 @WebServlet("/deleteTask")
 public class DeleteTask extends HttpServlet {
 
+    private final Logger logger = LogManager.getLogger(this.getClass());
+
+    /**
+     * Deletes a task belonging to the authenticated user.
+     *
+     * @param request servlet request
+     * @param response servlet response
+     * @throws ServletException if the request cannot be processed
+     * @throws IOException if redirecting fails
+     */
     @Override
     protected void doPost(HttpServletRequest request,
                           HttpServletResponse response)
@@ -30,21 +42,15 @@ public class DeleteTask extends HttpServlet {
         if (user == null) {
             response.sendRedirect(
                     request.getContextPath() + "/logIn");
+
             return;
         }
 
         try {
-            int id =
-                    Integer.parseInt(request.getParameter("id"));
+            int id = Integer.parseInt(
+                    request.getParameter("id"));
 
-            Task taskToDelete = null;
-
-            for (Task task : user.getTasks()) {
-                if (task.getId() == id) {
-                    taskToDelete = task;
-                    break;
-                }
-            }
+            Task taskToDelete = user.getTaskById(id);
 
             if (taskToDelete != null) {
                 GenericDao<Task> taskDao =
@@ -52,10 +58,33 @@ public class DeleteTask extends HttpServlet {
 
                 taskDao.delete(taskToDelete);
                 user.getTasks().remove(taskToDelete);
+
+                logger.info(
+                        "Task {} deleted for user {}",
+                        id,
+                        user.getUsername());
+
+            } else {
+                logger.warn(
+                        "User {} attempted to delete unavailable task {}",
+                        user.getUsername(),
+                        id);
             }
 
         } catch (NumberFormatException exception) {
-            // Invalid task ids return the user to the task list.
+            logger.warn(
+                    "Invalid task id submitted for deletion",
+                    exception);
+
+        } catch (RuntimeException exception) {
+            logger.error(
+                    "Unable to delete task for user {}",
+                    user.getUsername(),
+                    exception);
+
+            request.getSession().setAttribute(
+                    "taskError",
+                    "The task could not be deleted right now. Please try again.");
         }
 
         response.sendRedirect(

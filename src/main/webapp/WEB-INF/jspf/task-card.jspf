@@ -1,0 +1,84 @@
+<c:set var="taskCardClass" value="task-card"/>
+
+<c:if test="${task.completed}">
+    <c:set var="taskCardClass" value="task-card completed"/>
+</c:if>
+
+<section class="${taskCardClass}">
+    <h3><c:out value="${task.name}"/></h3>
+
+    <c:if test="${not empty task.description}">
+        <p><c:out value="${task.description}"/></p>
+    </c:if>
+
+    <p>
+        <strong>Due:</strong>
+        <c:out value="${task.dueDate}"/>
+    </p>
+
+    <c:set var="holidayName"
+           value="${holidayWarnings[task.id]}"/>
+
+    <c:if test="${not empty holidayName}">
+        <p class="holiday-warning">
+            &#9888; This task is due on
+            <c:out value="${holidayName}"/>.
+        </p>
+    </c:if>
+
+    <p>
+        <strong>Project:</strong>
+        <c:out value="${task.project.name}"/>
+    </p>
+
+    <p>
+        <strong>Category:</strong>
+        <c:out value="${task.category.name}"/>
+    </p>
+
+    <div class="action-row">
+        <c:if test="${not task.completed}">
+            <a class="button small"
+               href="${pageContext.request.contextPath}/taskForm?id=${task.id}">
+                Edit
+            </a>
+        </c:if>
+
+        <form method="post"
+              action="${pageContext.request.contextPath}/toggleTask">
+
+            <input type="hidden"
+                   name="id"
+                   value="${task.id}">
+
+            <button type="submit"
+                    class="button small secondary">
+
+                <c:choose>
+                    <c:when test="${task.completed}">
+                        Reopen
+                    </c:when>
+
+                    <c:otherwise>
+                        Complete
+                    </c:otherwise>
+                </c:choose>
+
+            </button>
+        </form>
+
+        <form method="post"
+              action="${pageContext.request.contextPath}/deleteTask"
+              onsubmit="return confirm('Delete this task?');">
+
+            <input type="hidden"
+                   name="id"
+                   value="${task.id}">
+
+            <button type="submit"
+                    class="button small danger">
+                Delete
+            </button>
+        </form>
+    </div>
+</section>

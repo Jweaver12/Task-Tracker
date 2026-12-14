@@ -349,7 +349,7 @@ Time totals are approximate and include development, testing, troubleshooting, d
 - Removed outdated TODO comments.
 - Updated the README to match the completed application.
 - Updated the Enterprise Java time log.
-- Generated the final HTML JavaDoc documentation.
+- Generated the HTML JavaDoc documentation.
 - Performed the final Maven clean, test, and package build.
 - Confirmed all **22 automated tests passed** after the final changes.
 - Merged the final project branch into `main`.
@@ -369,11 +369,11 @@ Time totals are approximate and include development, testing, troubleshooting, d
 - Added case insensitive duplicate checking so names such as `Personal` and `personal` cannot both be created.
 - Rebuilt and redeployed the WAR after adding duplicate category validation.
 - Verified duplicate category prevention on the deployed AWS application.
-- Performed final application testing and confirmed the project is ready for peer review.
+- Performed final application testing and confirmed the project was ready for peer review.
 
 ### Remaining Final Work
 
-- Complete the final peer review process and address any useful feedback.
+- Complete the final peer review process and address useful feedback.
 - Record the final demonstration video.
 - Add the demonstration video link to the README.
 - Complete the final assessment submission requirements.
@@ -384,3 +384,87 @@ Time totals are approximate and include development, testing, troubleshooting, d
 
 **Total Time Logged So Far**
 - **146 hours 25 minutes**
+
+---
+
+## Week 15
+
+### Work Completed
+
+- Completed the final Design/Code Review with Esteban.
+- Reviewed Esteban's Task Tracker feedback.
+- Reviewed Paula's additional instructor feedback from the final code review.
+- Compared the review feedback against the individual project rubric and final presentation requirements.
+- Identified final code cleanup and error handling improvements.
+- Refactored project and task lookup logic into the User entity.
+- Added `getProjectById()` to User.
+- Added `getTaskById()` to User.
+- Refactored TaskForm into smaller methods with clearer responsibilities.
+- Cleaned unnecessary vertical spacing and improved source readability.
+- Updated TaskForm to use User relationship helper methods.
+- Improved task create and update logging.
+- Added user friendly handling for task save failures.
+- Updated DeleteTask to use the User task lookup helper.
+- Improved task deletion logging and error handling.
+- Updated ToggleTaskComplete to use the User task lookup helper.
+- Improved task completion and reopening logging and error handling.
+- Moved Nager.Date configuration into `holiday.properties`.
+- Improved HolidayDao API response handling.
+- Added handling for unsuccessful HTTP responses from Nager.Date.
+- Added handling for empty holiday API responses.
+- Added a helper for matching holiday names to holiday dates.
+- Improved Holidays controller exception handling.
+- Added logging for interrupted, unavailable, and unexpected holiday API failures.
+- Integrated Nager.Date directly into the Task Tracker task workflow.
+- Added holiday checks for task due dates.
+- Added visible warnings when a task due date matches a United States public holiday.
+- Verified a Christmas Day task displays the correct holiday warning.
+- Verified a New Year's Day task displays the correct holiday warning.
+- Confirmed normal task due dates do not receive holiday warnings.
+- Added graceful behavior so tasks continue loading when holiday information is unavailable.
+- Improved REST task service error handling.
+- Added logging for REST database and unexpected application failures.
+- Added HTTP 500 responses for REST failures.
+- Preserved HTTP 404 handling for nonexistent task IDs.
+- Improved JavaDoc on updated controllers and supporting classes.
+- Improved Categories controller documentation and error handling.
+- Improved Projects controller documentation and error handling.
+- Added additional User relationship tests.
+- Improved the Task update test to verify description, due date, and completion status changes.
+- Increased the automated test suite from **22 tests to 24 tests**.
+- Ran Maven clean and test successfully with **24 tests passing, 0 failures, and 0 errors**.
+- Packaged the final WAR successfully.
+- Refactored repeated active and completed task card JSP markup into a reusable JSP fragment.
+- Improved handling of empty holiday data on the Holidays page.
+- Updated the Task form to explain holiday due date warnings.
+- Added styling for holiday warnings.
+- Deployed the final polish WAR to AWS Elastic Beanstalk.
+- Verified Cognito authentication on the updated AWS deployment.
+- Verified project and category functionality.
+- Verified duplicate category prevention remained functional.
+- Verified task creation, editing, completion, reopening, and deletion.
+- Verified Nager.Date holiday retrieval.
+- Verified the new task holiday warning integration on AWS.
+- Verified REST retrieval of all tasks.
+- Verified REST retrieval of individual tasks.
+- Verified missing task IDs return the expected REST 404 response.
+- Regenerated final HTML JavaDoc after the review changes.
+- Updated the README to reflect the completed project and final API integration.
+- Updated the Enterprise Java time log for final project work.
+
+### Remaining Final Work
+
+- Capture final code coverage results.
+- Record the final application demonstration.
+- Add the demonstration video link to the README.
+- Complete the final presentation.
+- Post the final presentation.
+- Open the final Task Tracker ready for review issue and tag the instructor.
+- Complete remaining final submission requirements.
+
+### Time Spent
+
+**Total: 5 hours 30 minutes**
+
+**Total Time Logged So Far**
+- **151 hours 55 minutes**

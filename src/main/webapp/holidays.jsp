@@ -16,7 +16,6 @@
 <div class="page-container">
 
     <header class="site-header">
-
         <div>
             <h1>US Holidays</h1>
 
@@ -27,62 +26,56 @@
         </div>
 
         <nav>
-            <a href="${pageContext.request.contextPath}/">
-                Home
-            </a>
-
-            <a href="${pageContext.request.contextPath}/tasks">
-                Tasks
-            </a>
+            <a href="${pageContext.request.contextPath}/">Home</a>
+            <a href="${pageContext.request.contextPath}/tasks">Tasks</a>
         </nav>
-
     </header>
 
     <main class="content-card">
 
-        <c:if test="${not empty error}">
+        <c:choose>
 
-            <div class="error-message">
-                <c:out value="${error}"/>
-            </div>
+            <c:when test="${not empty error}">
+                <div class="error-message">
+                    <c:out value="${error}"/>
+                </div>
+            </c:when>
 
-        </c:if>
+            <c:when test="${empty holidays}">
+                <div class="notice">
+                    No holiday information was returned for this year.
+                </div>
+            </c:when>
 
-        <c:if test="${empty error}">
-
-            <table>
-
-                <thead>
-                <tr>
-                    <th>Date</th>
-                    <th>Holiday</th>
-                </tr>
-                </thead>
-
-                <tbody>
-
-                <c:forEach var="holiday"
-                           items="${holidays}">
-
+            <c:otherwise>
+                <table>
+                    <thead>
                     <tr>
-
-                        <td>
-                            <c:out value="${holiday.date}"/>
-                        </td>
-
-                        <td>
-                            <c:out value="${holiday.name}"/>
-                        </td>
-
+                        <th>Date</th>
+                        <th>Holiday</th>
                     </tr>
+                    </thead>
 
-                </c:forEach>
+                    <tbody>
+                    <c:forEach var="holiday"
+                               items="${holidays}">
 
-                </tbody>
+                        <tr>
+                            <td>
+                                <c:out value="${holiday.date}"/>
+                            </td>
 
-            </table>
+                            <td>
+                                <c:out value="${holiday.name}"/>
+                            </td>
+                        </tr>
 
-        </c:if>
+                    </c:forEach>
+                    </tbody>
+                </table>
+            </c:otherwise>
+
+        </c:choose>
 
         <p class="source-note">
             Holiday data provided by
@@ -91,6 +84,8 @@
                rel="noopener noreferrer">
                 Nager.Date
             </a>.
+            Task Tracker also uses this data to warn users when
+            a task due date falls on a public holiday.
         </p>
 
     </main>

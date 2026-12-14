@@ -115,6 +115,22 @@ public class User {
     }
 
     /**
+     * Finds one of this user's projects by id.
+     *
+     * @param projectId project id
+     * @return matching project or null when no project is found
+     */
+    public Project getProjectById(int projectId) {
+        for (Project project : projects) {
+            if (project.getId() == projectId) {
+                return project;
+            }
+        }
+
+        return null;
+    }
+
+    /**
      * Gets tasks.
      *
      * @return user's tasks
@@ -143,6 +159,22 @@ public class User {
     }
 
     /**
+     * Finds one of this user's tasks by id.
+     *
+     * @param taskId task id
+     * @return matching task or null when no task is found
+     */
+    public Task getTaskById(int taskId) {
+        for (Task task : tasks) {
+            if (task.getId() == taskId) {
+                return task;
+            }
+        }
+
+        return null;
+    }
+
+    /**
      * Compares this entity with another entity.
      *
      * @param object object to compare
@@ -153,9 +185,11 @@ public class User {
         if (this == object) {
             return true;
         }
+
         if (!(object instanceof User)) {
             return false;
         }
+
         User user = (User) object;
         return Objects.equals(username, user.username);
     }

@@ -3,6 +3,8 @@ package edu.matc.controller;
 import edu.matc.entity.Task;
 import edu.matc.entity.User;
 import edu.matc.persistence.GenericDao;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -20,6 +22,16 @@ import java.util.HashSet;
 @WebServlet("/toggleTask")
 public class ToggleTaskComplete extends HttpServlet {
 
+    private final Logger logger = LogManager.getLogger(this.getClass());
+
+    /**
+     * Toggles the completion status of a task owned by the user.
+     *
+     * @param request servlet request
+     * @param response servlet response
+     * @throws ServletException if the request cannot be processed
+     * @throws IOException if redirecting fails
+     */
     @Override
     protected void doPost(HttpServletRequest request,
                           HttpServletResponse response)
@@ -31,18 +43,21 @@ public class ToggleTaskComplete extends HttpServlet {
         if (user == null) {
             response.sendRedirect(
                     request.getContextPath() + "/logIn");
+
             return;
         }
 
         try {
-            int id =
-                    Integer.parseInt(request.getParameter("id"));
+            int id = Integer.parseInt(
+                    request.getParameter("id"));
 
-            for (Task task : user.getTasks()) {
-                if (task.getId() == id) {
+            Task task = user.getTaskById(id);
 
-                    task.setCompleted(
-                            !task.isCompleted());
+            if (task != null) {
+                boolean originalStatus = task.isCompleted();
+
+                try {
+                    task.setCompleted(!originalStatus);
 
                     GenericDao<Task> taskDao =
                             new GenericDao<>(Task.class);
@@ -52,12 +67,42 @@ public class ToggleTaskComplete extends HttpServlet {
                     user.setTasks(
                             new HashSet<>(user.getTasks()));
 
-                    break;
+                    logger.info(
+                            "Task {} completion changed to {} for user {}",
+                            id,
+                            task.isCompleted(),
+                            user.getUsername());
+
+                } catch (RuntimeException exception) {
+                    task.setCompleted(originalStatus);
+
+                    user.setTasks(
+                            new HashSet<>(user.getTasks()));
+
+                    throw exception;
                 }
+
+            } else {
+                logger.warn(
+                        "User {} attempted to change unavailable task {}",
+                        user.getUsername(),
+                        id);
             }
 
         } catch (NumberFormatException exception) {
-            // Invalid task ids return the user to the task list.
+            logger.warn(
+                    "Invalid task id submitted for completion change",
+                    exception);
+
+        } catch (RuntimeException exception) {
+            logger.error(
+                    "Unable to change task completion for user {}",
+                    user.getUsername(),
+                    exception);
+
+            request.getSession().setAttribute(
+                    "taskError",
+                    "The task status could not be changed right now.");
         }
 
         response.sendRedirect(

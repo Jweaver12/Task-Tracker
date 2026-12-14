@@ -13,6 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Tests Task persistence and entity relationships using the generic DAO.
@@ -26,13 +27,25 @@ class TaskDaoTest extends DaoTestBase {
      */
     @Test
     void getByIdSuccess() {
-        Task retrievedTask = taskDao.getById(1);
+        Task retrievedTask =
+                taskDao.getById(1);
 
         assertNotNull(retrievedTask);
-        assertEquals("Java Assignment", retrievedTask.getName());
-        assertEquals("School", retrievedTask.getProject().getName());
-        assertEquals("Homework", retrievedTask.getCategory().getName());
-        assertEquals("jweaver", retrievedTask.getUser().getUsername());
+        assertEquals(
+                "Java Assignment",
+                retrievedTask.getName());
+
+        assertEquals(
+                "School",
+                retrievedTask.getProject().getName());
+
+        assertEquals(
+                "Homework",
+                retrievedTask.getCategory().getName());
+
+        assertEquals(
+                "jweaver",
+                retrievedTask.getUser().getUsername());
     }
 
     /**
@@ -40,9 +53,14 @@ class TaskDaoTest extends DaoTestBase {
      */
     @Test
     void insertSuccess() {
-        Project project = projectDao.getById(1);
-        Category category = categoryDao.getById(1);
-        User user = userDao.getById(1);
+        Project project =
+                projectDao.getById(1);
+
+        Category category =
+                categoryDao.getById(1);
+
+        User user =
+                userDao.getById(1);
 
         Task task = new Task(
                 "Create DAO tests",
@@ -54,36 +72,71 @@ class TaskDaoTest extends DaoTestBase {
 
         task.setUser(user);
 
-        int id = taskDao.insert(task);
+        int id =
+                taskDao.insert(task);
 
-        assertNotEquals(0, id);
+        assertNotEquals(
+                0,
+                id);
 
-        Task insertedTask = taskDao.getById(id);
+        Task insertedTask =
+                taskDao.getById(id);
 
         assertNotNull(insertedTask);
-        assertEquals("Create DAO tests", insertedTask.getName());
-        assertEquals(project, insertedTask.getProject());
-        assertEquals(category, insertedTask.getCategory());
-        assertEquals(user, insertedTask.getUser());
+
+        assertEquals(
+                "Create DAO tests",
+                insertedTask.getName());
+
+        assertEquals(
+                project,
+                insertedTask.getProject());
+
+        assertEquals(
+                category,
+                insertedTask.getCategory());
+
+        assertEquals(
+                user,
+                insertedTask.getUser());
     }
 
     /**
-     * Verifies a task can be updated.
+     * Verifies task values can be updated.
      */
     @Test
     void updateSuccess() {
-        Task taskToUpdate = taskDao.getById(1);
+        Task taskToUpdate =
+                taskDao.getById(1);
 
-        taskToUpdate.setDescription("Finish Checkpoint 2 work");
-        taskToUpdate.setCompleted(true);
-        taskDao.update(taskToUpdate);
+        LocalDate updatedDueDate =
+                LocalDate.of(2026, 12, 20);
 
-        Task taskAfterUpdate = taskDao.getById(1);
+        taskToUpdate.setDescription(
+                "Finish Checkpoint 2 work");
+
+        taskToUpdate.setDueDate(
+                updatedDueDate);
+
+        taskToUpdate.setCompleted(
+                true);
+
+        taskDao.update(
+                taskToUpdate);
+
+        Task taskAfterUpdate =
+                taskDao.getById(1);
 
         assertEquals(
                 "Finish Checkpoint 2 work",
                 taskAfterUpdate.getDescription());
-        assertEquals(true, taskAfterUpdate.isCompleted());
+
+        assertEquals(
+                updatedDueDate,
+                taskAfterUpdate.getDueDate());
+
+        assertTrue(
+                taskAfterUpdate.isCompleted());
     }
 
     /**
@@ -91,13 +144,20 @@ class TaskDaoTest extends DaoTestBase {
      */
     @Test
     void deleteSuccess() {
-        Task taskToDelete = taskDao.getById(2);
+        Task taskToDelete =
+                taskDao.getById(2);
 
-        taskDao.delete(taskToDelete);
+        taskDao.delete(
+                taskToDelete);
 
-        assertNull(taskDao.getById(2));
-        assertNotNull(projectDao.getById(2));
-        assertNotNull(userDao.getById(2));
+        assertNull(
+                taskDao.getById(2));
+
+        assertNotNull(
+                projectDao.getById(2));
+
+        assertNotNull(
+                userDao.getById(2));
     }
 
     /**
@@ -105,8 +165,11 @@ class TaskDaoTest extends DaoTestBase {
      */
     @Test
     void getAllSuccess() {
-        List<Task> tasks = taskDao.getAll();
+        List<Task> tasks =
+                taskDao.getAll();
 
-        assertEquals(2, tasks.size());
+        assertEquals(
+                2,
+                tasks.size());
     }
 }

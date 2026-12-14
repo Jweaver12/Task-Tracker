@@ -2,6 +2,8 @@ package edu.matc.rest;
 
 import edu.matc.entity.Task;
 import edu.matc.persistence.GenericDao;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -21,6 +23,8 @@ import java.util.List;
 @Path("/tasks")
 public class TaskService {
 
+    private final Logger logger = LogManager.getLogger(this.getClass());
+
     /**
      * Returns all tasks.
      *
@@ -30,46 +34,76 @@ public class TaskService {
     @Produces(MediaType.APPLICATION_JSON)
     public Response getAllTasks() {
 
-        GenericDao<Task> taskDao = new GenericDao<>(Task.class);
-        List<Task> tasks = taskDao.getAll();
+        try {
+            GenericDao<Task> taskDao =
+                    new GenericDao<>(Task.class);
 
-        JSONArray taskArray = new JSONArray();
+            List<Task> tasks =
+                    taskDao.getAll();
 
-        for (Task task : tasks) {
-            JSONObject taskJson = createTaskJson(task);
-            taskArray.put(taskJson);
+            JSONArray taskArray =
+                    new JSONArray();
+
+            for (Task task : tasks) {
+                taskArray.put(
+                        createTaskJson(task));
+            }
+
+            return Response
+                    .status(Response.Status.OK)
+                    .entity(taskArray.toString())
+                    .build();
+
+        } catch (RuntimeException exception) {
+            logger.error(
+                    "Unable to retrieve tasks through REST service",
+                    exception);
+
+            return createErrorResponse(
+                    Response.Status.INTERNAL_SERVER_ERROR,
+                    "Unable to retrieve tasks");
         }
-
-        return Response.status(Response.Status.OK)
-                .entity(taskArray.toString())
-                .build();
     }
 
     /**
      * Returns one task using its id.
      *
      * @param id task id
-     * @return the requested task as JSON
+     * @return requested task as JSON
      */
     @GET
     @Path("/{id}")
     @Produces(MediaType.APPLICATION_JSON)
     public Response getTaskById(@PathParam("id") int id) {
 
-        GenericDao<Task> taskDao = new GenericDao<>(Task.class);
-        Task task = taskDao.getById(id);
+        try {
+            GenericDao<Task> taskDao =
+                    new GenericDao<>(Task.class);
 
-        if (task == null) {
-            return Response.status(Response.Status.NOT_FOUND)
-                    .entity("{\"message\":\"Task not found\"}")
+            Task task =
+                    taskDao.getById(id);
+
+            if (task == null) {
+                return createErrorResponse(
+                        Response.Status.NOT_FOUND,
+                        "Task not found");
+            }
+
+            return Response
+                    .status(Response.Status.OK)
+                    .entity(createTaskJson(task).toString())
                     .build();
+
+        } catch (RuntimeException exception) {
+            logger.error(
+                    "Unable to retrieve task {} through REST service",
+                    id,
+                    exception);
+
+            return createErrorResponse(
+                    Response.Status.INTERNAL_SERVER_ERROR,
+                    "Unable to retrieve task");
         }
-
-        JSONObject taskJson = createTaskJson(task);
-
-        return Response.status(Response.Status.OK)
-                .entity(taskJson.toString())
-                .build();
     }
 
     /**
@@ -80,13 +114,49 @@ public class TaskService {
      */
     private JSONObject createTaskJson(Task task) {
 
-        JSONObject taskJson = new JSONObject();
+        JSONObject taskJson =
+                new JSONObject();
 
-        taskJson.put("id", task.getId());
-        taskJson.put("name", task.getName());
-        taskJson.put("description", task.getDescription());
-        taskJson.put("dueDate", task.getDueDate());
+        taskJson.put(
+                "id",
+                task.getId());
+
+        taskJson.put(
+                "name",
+                task.getName());
+
+        taskJson.put(
+                "description",
+                task.getDescription());
+
+        taskJson.put(
+                "dueDate",
+                task.getDueDate());
 
         return taskJson;
+    }
+
+    /**
+     * Creates a JSON error response.
+     *
+     * @param status HTTP status
+     * @param message error message
+     * @return REST error response
+     */
+    private Response createErrorResponse(
+            Response.Status status,
+            String message) {
+
+        JSONObject error =
+                new JSONObject();
+
+        error.put(
+                "message",
+                message);
+
+        return Response
+                .status(status)
+                .entity(error.toString())
+                .build();
     }
 }

@@ -1,5 +1,7 @@
 package edu.matc.persistence;
 
+import edu.matc.entity.Project;
+import edu.matc.entity.Task;
 import edu.matc.entity.User;
 import org.junit.jupiter.api.Test;
 
@@ -11,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 /**
- * Tests User persistence using the generic DAO.
+ * Tests User persistence and user relationship helper methods.
  *
  * @author JaQuan Weaver
  */
@@ -22,10 +24,14 @@ class UserDaoTest extends DaoTestBase {
      */
     @Test
     void getByIdSuccess() {
-        User retrievedUser = userDao.getById(1);
+        User retrievedUser =
+                userDao.getById(1);
 
         assertNotNull(retrievedUser);
-        assertEquals("jweaver", retrievedUser.getUsername());
+
+        assertEquals(
+                "jweaver",
+                retrievedUser.getUsername());
     }
 
     /**
@@ -34,11 +40,54 @@ class UserDaoTest extends DaoTestBase {
     @Test
     void getByPropertyEqualSuccess() {
         User retrievedUser =
-                userDao.getByPropertyEqual("username", "jweaver");
+                userDao.getByPropertyEqual(
+                        "username",
+                        "jweaver");
 
         assertNotNull(retrievedUser);
-        assertEquals(1, retrievedUser.getId());
-        assertEquals("jweaver", retrievedUser.getUsername());
+        assertEquals(
+                1,
+                retrievedUser.getId());
+
+        assertEquals(
+                "jweaver",
+                retrievedUser.getUsername());
+    }
+
+    /**
+     * Verifies a user can find one of their projects by id.
+     */
+    @Test
+    void getProjectByIdSuccess() {
+        User user =
+                userDao.getById(1);
+
+        Project project =
+                user.getProjectById(1);
+
+        assertNotNull(project);
+
+        assertEquals(
+                "School",
+                project.getName());
+    }
+
+    /**
+     * Verifies a user can find one of their tasks by id.
+     */
+    @Test
+    void getTaskByIdSuccess() {
+        User user =
+                userDao.getById(1);
+
+        Task task =
+                user.getTaskById(1);
+
+        assertNotNull(task);
+
+        assertEquals(
+                "Java Assignment",
+                task.getName());
     }
 
     /**
@@ -46,16 +95,24 @@ class UserDaoTest extends DaoTestBase {
      */
     @Test
     void insertSuccess() {
-        User user = new User("newuser");
+        User user =
+                new User("newuser");
 
-        int id = userDao.insert(user);
+        int id =
+                userDao.insert(user);
 
-        assertNotEquals(0, id);
+        assertNotEquals(
+                0,
+                id);
 
-        User insertedUser = userDao.getById(id);
+        User insertedUser =
+                userDao.getById(id);
 
         assertNotNull(insertedUser);
-        assertEquals("newuser", insertedUser.getUsername());
+
+        assertEquals(
+                "newuser",
+                insertedUser.getUsername());
     }
 
     /**
@@ -63,14 +120,21 @@ class UserDaoTest extends DaoTestBase {
      */
     @Test
     void updateSuccess() {
-        User userToUpdate = userDao.getById(2);
+        User userToUpdate =
+                userDao.getById(2);
 
-        userToUpdate.setUsername("updateduser");
-        userDao.update(userToUpdate);
+        userToUpdate.setUsername(
+                "updateduser");
 
-        User userAfterUpdate = userDao.getById(2);
+        userDao.update(
+                userToUpdate);
 
-        assertEquals("updateduser", userAfterUpdate.getUsername());
+        User userAfterUpdate =
+                userDao.getById(2);
+
+        assertEquals(
+                "updateduser",
+                userAfterUpdate.getUsername());
     }
 
     /**
@@ -78,13 +142,20 @@ class UserDaoTest extends DaoTestBase {
      */
     @Test
     void deleteSuccess() {
-        User userToDelete = userDao.getById(1);
+        User userToDelete =
+                userDao.getById(1);
 
-        userDao.delete(userToDelete);
+        userDao.delete(
+                userToDelete);
 
-        assertNull(userDao.getById(1));
-        assertNull(projectDao.getById(1));
-        assertNull(taskDao.getById(1));
+        assertNull(
+                userDao.getById(1));
+
+        assertNull(
+                projectDao.getById(1));
+
+        assertNull(
+                taskDao.getById(1));
     }
 
     /**
@@ -92,8 +163,11 @@ class UserDaoTest extends DaoTestBase {
      */
     @Test
     void getAllSuccess() {
-        List<User> users = userDao.getAll();
+        List<User> users =
+                userDao.getAll();
 
-        assertEquals(3, users.size());
+        assertEquals(
+                3,
+                users.size());
     }
 }

@@ -244,3 +244,18 @@ th {
         flex-direction: column;
     }
 }
+
+.holiday-warning {
+    padding: 10px 12px;
+    color: #8a1f1f;
+    background: #fde7e7;
+    border-left: 4px solid #9c3434;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.field-help {
+    margin-top: 6px;
+    color: #606a73;
+    font-size: 0.9rem;
+}
