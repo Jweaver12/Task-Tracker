@@ -489,7 +489,7 @@ The final deployed version was manually tested using the production AWS environm
 
 ## Demo Video
 
-A link to the final completed application demonstration will be added after the final recording.
+[Demo Video.](https://docs.google.com/videos/d/1BRE83UVVTrwyKU9ELw74quEsqy-FwCCA5TnFtw3p-nM/play?usp=sharing)
 
 ## JavaDoc
 
